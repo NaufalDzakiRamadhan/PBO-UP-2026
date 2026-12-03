@@ -90,7 +90,12 @@ def jalankan_menu(daftar: DaftarHarga) -> None:
     print("Ketik 'bantuan' untuk melihat daftar perintah.")
 
     while True:
-        perintah = input("\nMasukkan perintah: ")
+        try:
+            perintah = input("\nMasukkan perintah: ")
+        except EOFError:
+            print("\nInput tidak tersedia. Program dihentikan.")
+            break
+
         hasil = penerjemah.jalankan(perintah)
         print(hasil)
 
