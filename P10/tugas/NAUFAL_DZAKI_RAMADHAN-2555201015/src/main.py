@@ -2,6 +2,7 @@
 """Program utama sistem penyewaan alat tani UD Barokah."""
 
 from src.model.daftar_harga import DaftarHarga
+from src.model.galat import TransaksiTerkunci
 from src.model.gerobak_dorong import GerobakDorong
 from src.model.perontok import Perontok
 from src.model.pompa_air import PompaAir
@@ -66,7 +67,7 @@ def uji_transaksi(pompa: PompaAir) -> None:
 
     try:
         transaksi.tambah_alat(pompa, 2)
-    except ValueError as error:
+    except TransaksiTerkunci as error:
         print(f"Penambahan setelah selesai ditolak: {error}")
 
 
