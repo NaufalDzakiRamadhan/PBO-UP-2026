@@ -1,4 +1,7 @@
+
 """Pengujian untuk kelas Sewa dan BarisSewa."""
+
+import operator
 
 import pytest
 
@@ -92,3 +95,31 @@ def test_sewa_membuat_nota(
 def test_baris_sewa_menyimpan_tarif_lama(alat: AlatTani) -> None:
     baris = BarisSewa(alat, 2)
     assert baris.subtotal() == 300_000
+
+
+def test_sewa_daftar_baris_tidak_bisa_diubah_dari_luar(
+    penyewa: Penyewa, alat: AlatTani
+) -> None:
+    sewa = Sewa("SW-001", penyewa)
+    sewa.tambah_alat(alat, 2)
+
+    daftar_baris = sewa.baris
+
+    # Memastikan daftar baris dikembalikan sebagai tuple.
+    assert isinstance(daftar_baris, tuple)
+
+    # Memastikan elemen tidak bisa ditambahkan.
+    with pytest.raises(AttributeError):
+        getattr(daftar_baris, "append")(BarisSewa(alat, 1))
+
+    # Memastikan elemen tidak bisa diganti.
+    with pytest.raises(TypeError):
+        operator.setitem(daftar_baris, 0, BarisSewa(alat, 1))
+
+    # Memastikan elemen tidak bisa dihapus.
+    with pytest.raises(TypeError):
+        operator.delitem(daftar_baris, 0)
+
+    # Memastikan data transaksi tetap utuh.
+    assert len(sewa.baris) == 1
+    assert sewa.total() == 300_000
