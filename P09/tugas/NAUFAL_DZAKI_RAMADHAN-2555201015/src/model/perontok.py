@@ -14,6 +14,7 @@ class Perontok(AlatTani):
         nama: str,
         tarif_per_hari: int,
     ) -> None:
+        """Membuat objek mesin perontok."""
         super().__init__(kode, nama, tarif_per_hari)
 
     def hari_ditagih(self, jumlah_hari: int) -> int:
@@ -23,7 +24,7 @@ class Perontok(AlatTani):
             self.MINIMUM_HARI_SEWA,
         )
 
-    def biaya_tambahan(self, jumlah_hari: int) -> int:
+    def biaya_tambahan(self, _jumlah_hari: int) -> int:
         """Mengembalikan biaya tambahan mesin perontok."""
         return 0
 

@@ -1,7 +1,6 @@
 ﻿"""Pengujian fitur P09 sistem penyewaan alat tani."""
 
 import pytest
-
 from src.model.alat_tani import AlatTani
 from src.model.daftar_harga import DaftarHarga
 from src.model.gerobak_dorong import GerobakDorong

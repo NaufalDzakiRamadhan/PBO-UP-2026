@@ -38,7 +38,7 @@ class PompaAir(AlatTani):
             self._debit * self.LITER_PER_SERATUS_DEBIT
         ) // 100
 
-    
+
     def biaya_tambahan(self, jumlah_hari: int) -> int:
         """Menghitung biaya solar selama masa penyewaan."""
         return (

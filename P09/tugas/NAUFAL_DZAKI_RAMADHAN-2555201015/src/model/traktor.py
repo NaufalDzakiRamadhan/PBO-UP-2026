@@ -31,7 +31,7 @@ class Traktor(AlatTani):
         """Mengembalikan kapasitas tenaga kuda traktor."""
         return self._tenaga_kuda
 
-    
+
     def biaya_tambahan(self, jumlah_hari: int) -> int:
         """Menghitung ongkos operator berdasarkan lama sewa."""
         return self.ONGKOS_OPERATOR_PER_HARI * jumlah_hari

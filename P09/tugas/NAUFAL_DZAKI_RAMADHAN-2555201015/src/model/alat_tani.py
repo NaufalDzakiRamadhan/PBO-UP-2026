@@ -1,5 +1,7 @@
 """Modul pengelolaan data alat tani."""
 
+from __future__ import annotations
+
 from abc import ABC, abstractmethod
 from typing import Final
 
@@ -46,7 +48,7 @@ class AlatTani(ABC):
         return self._tarif_per_hari
 
     @classmethod
-    def dari_baris_csv(cls, baris: str) -> "AlatTani":
+    def dari_baris_csv(cls, baris: str) -> AlatTani:
         bagian = baris.strip().split(cls.PEMISAH_BARIS)
 
         if len(bagian) != cls.JUMLAH_KOLOM_CSV:
