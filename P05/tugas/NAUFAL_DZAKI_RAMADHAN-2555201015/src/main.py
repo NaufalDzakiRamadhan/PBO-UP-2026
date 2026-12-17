@@ -1,66 +1,38 @@
 
-"""Program utama praktikum PBO P05."""
+"""Program utama praktikum PBO P04."""
 
 from src.alat_tani import AlatTani
-from src.model.alamat import Alamat
-from src.model.penyewa import Penyewa
-from src.model.sewa import Sewa
+from src.pengelola_alat import PengelolaAlat
 
 
 def main() -> None:
-    """Menjalankan demonstrasi relasi antar kelas P05."""
+    """Menjalankan program pendataan alat tani."""
+    pengelola = PengelolaAlat()
 
-    print("=== PRAKTIKUM PBO P05 ===")
+    print("Sebelum pendataan, alat terdaftar:", AlatTani.jumlah_terdaftar())
 
-    # Membuat data penyewa dan alamat.
-    alamat = Alamat(
-        "Padang Laweh",
-        "Koto Baru",
-        "Dharmasraya",
-    )
-    penyewa = Penyewa(
-        "123456789",
-        "Budi",
-        "Padang Laweh",
-        alamat=alamat,
-    )
+    data_alat = [
+        "TR-01|Traktor Roda Dua Kubota|150000",
+        "PA-01|Pompa Air 3 Inci|75000",
+        "SP-01|Sprayer Elektrik|125000",
+        "C-01|Cangkul Besi|25000",
+    ]
 
-    print("\n1. Data penyewa")
-    print(penyewa.identitas())
-    print(penyewa.alamat.lengkap())
+    for baris in data_alat:
+        alat = AlatTani.dari_baris_csv(baris)
+        pengelola.tambah_alat(alat)
+        print(" ", alat)
 
-    # Membuat alat tani.
-    traktor = AlatTani(
-        "TR-01",
-        "Traktor Roda Dua Kubota",
-        150_000,
-    )
+    print("Sesudah pendataan, alat terdaftar:", AlatTani.jumlah_terdaftar())
 
-    print("\n2. Data alat tani")
-    print(traktor)
+    print("\n--- Memeriksa tarif tanpa membuat objek ---")
 
-    # Membuat transaksi penyewaan.
-    sewa = Sewa("SW-001", penyewa)
-    sewa.tambah_alat(traktor, 3)
+    daftar_tarif = [5000, 150000, 6000000]
 
-    print("\n3. Nota sebelum perubahan tarif")
-    print(sewa.nota())
-
-    # Mengubah tarif alat setelah transaksi dibuat.
-    traktor.tarif_harian = 200_000
-
-    print("\n4. Nota setelah perubahan tarif alat")
-    print(sewa.nota())
-
-    print("\n5. Perbandingan tarif")
-    print(
-        "Tarif alat sekarang:",
-        AlatTani.format_rupiah(traktor.tarif_harian),
-    )
-    print(
-        "Total nota tetap:",
-        AlatTani.format_rupiah(sewa.total()),
-    )
+    for tarif in daftar_tarif:
+        status = "wajar" if AlatTani.tarif_wajar(tarif) else "ditolak"
+        nominal = AlatTani.format_rupiah(tarif)
+        print(f"{nominal:>15}  →  {status}")
 
 
 if __name__ == "__main__":

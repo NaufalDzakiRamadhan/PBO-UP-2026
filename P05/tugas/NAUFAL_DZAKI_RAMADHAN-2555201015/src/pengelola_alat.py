@@ -13,11 +13,6 @@ class PengelolaAlat:
         """Membuat daftar alat kosong."""
         self._daftar_alat: list[AlatTani] = []
 
-    @property
-    def daftar_alat(self) -> tuple[AlatTani, ...]:
-        """Mengembalikan daftar alat dalam bentuk tuple."""
-        return tuple(self._daftar_alat)
-
     def tambah_alat(self, alat: AlatTani) -> None:
         """Menambahkan alat ke daftar pengelolaan."""
         self._daftar_alat.append(alat)

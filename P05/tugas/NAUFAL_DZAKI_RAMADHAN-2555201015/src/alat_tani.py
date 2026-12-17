@@ -21,21 +21,20 @@ class AlatTani:
         self,
         kode: str,
         nama: str,
-        tarif_harian: int,
+        tarif_per_hari: int,
     ) -> None:
-        """Membuat objek alat tani setelah memvalidasi datanya."""
-        if not isinstance(kode, str) or not kode.strip():
-            raise ValueError("Kode alat tidak boleh kosong.")
+        if not kode.strip():
+            raise ValueError("Kode alat tidak boleh kosong")
 
-        if not isinstance(nama, str) or not nama.strip():
-            raise ValueError("Nama alat tidak boleh kosong.")
+        if not nama.strip():
+            raise ValueError("Nama alat tidak boleh kosong")
 
-        if not self.tarif_wajar(tarif_harian):
-            raise ValueError("Tarif alat tidak wajar.")
+        if not self.tarif_wajar(tarif_per_hari):
+            raise ValueError("Tarif alat tidak wajar")
 
-        self._kode = kode.strip()
-        self._nama = nama.strip()
-        self._tarif_per_hari = tarif_harian
+        self._kode = kode
+        self._nama = nama
+        self._tarif_per_hari = tarif_per_hari
 
         AlatTani._jumlah_terdaftar += 1
 
@@ -54,30 +53,21 @@ class AlatTani:
         """Mengembalikan tarif sewa harian."""
         return self._tarif_per_hari
 
-    @tarif_harian.setter
-    def tarif_harian(self, nilai: int) -> None:
-        """Mengubah tarif setelah memvalidasi nilainya."""
-        if not self.tarif_wajar(nilai):
-            raise ValueError("Tarif alat tidak wajar.")
-
-        self._tarif_per_hari = nilai
-
     @classmethod
     def dari_baris_csv(cls, baris: str) -> AlatTani:
-        """Membuat objek dari satu baris data CSV."""
+        """Membuat objek dari satu baris data CSV sederhana."""
         bagian = baris.strip().split(cls.PEMISAH_BARIS)
 
         if len(bagian) != cls.JUMLAH_KOLOM_CSV:
-            raise ValueError("Format data alat tidak sesuai.")
+            raise ValueError("Format data alat tidak sesuai")
 
         kode, nama, tarif = bagian
 
-        try:
-            tarif_harian = int(tarif.strip())
-        except ValueError as error:
-            raise ValueError("Tarif harus berupa bilangan bulat.") from error
-
-        return cls(kode.strip(), nama.strip(), tarif_harian)
+        return cls(
+            kode=kode.strip(),
+            nama=nama.strip(),
+            tarif_per_hari=int(tarif.strip()),
+        )
 
     @classmethod
     def jumlah_terdaftar(cls) -> int:
@@ -88,9 +78,7 @@ class AlatTani:
     def tarif_wajar(tarif: int) -> bool:
         """Memeriksa apakah tarif berada dalam batas yang ditentukan."""
         return (
-            isinstance(tarif, int)
-            and not isinstance(tarif, bool)
-            and AlatTani.TARIF_MINIMUM
+            AlatTani.TARIF_MINIMUM
             <= tarif
             <= AlatTani.TARIF_MAKSIMUM
         )
@@ -98,16 +86,12 @@ class AlatTani:
     @staticmethod
     def format_rupiah(nominal: int) -> str:
         """Mengubah angka menjadi format mata uang rupiah."""
-        return f"Rp{nominal:,}".replace(",", ".")
+        return f"Rp{nominal:,.0f}".replace(",", ".")
 
     def hitung_denda(self, hari_terlambat: int) -> int:
         """Menghitung denda berdasarkan jumlah hari keterlambatan."""
-        if (
-            not isinstance(hari_terlambat, int)
-            or isinstance(hari_terlambat, bool)
-            or hari_terlambat < 0
-        ):
-            raise ValueError("Hari keterlambatan tidak boleh negatif.")
+        if hari_terlambat < 0:
+            raise ValueError("Hari keterlambatan tidak boleh negatif")
 
         denda_per_hari = (
             self._tarif_per_hari * self.PERSEN_DENDA_HARIAN
