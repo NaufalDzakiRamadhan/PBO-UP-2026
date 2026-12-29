@@ -1,5 +1,7 @@
 
+
 """Pengujian untuk modul alat tani dan pengelolanya."""
+from __future__ import annotations
 
 import pytest
 from src.alat_tani import AlatTani
