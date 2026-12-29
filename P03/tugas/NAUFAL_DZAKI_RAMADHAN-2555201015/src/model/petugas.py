@@ -1,6 +1,11 @@
 """Model domain petugas UPJA."""
 
+from typing import Final
+
 from src.model.periode_tugas import PeriodeTugas
+
+MINIMAL_DIGIT_TELEPON: Final[int] = 10
+MAKSIMAL_DIGIT_TELEPON: Final[int] = 15
 
 
 class Petugas:
@@ -51,10 +56,10 @@ class Petugas:
     @nomor_telepon.setter
     def nomor_telepon(self, nilai: str) -> None:
         if not isinstance(nilai, str):
-            raise ValueError("Nomor telepon harus berupa teks")
+            raise TypeError("Nomor telepon harus berupa teks")
 
         if nilai != "-" and (
-            not nilai.isdigit() or not 10 <= len(nilai) <= 15
+            not nilai.isdigit() or not MINIMAL_DIGIT_TELEPON <= len(nilai) <= MAKSIMAL_DIGIT_TELEPON
         ):
             raise ValueError("Nomor telepon harus 10-15 digit")
 

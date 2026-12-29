@@ -1,5 +1,10 @@
 
+from typing import Final
+
 from src.model.alamat import Alamat
+
+PANJANG_NIK: Final[int] = 16
+MINIMAL_DIGIT_TELEPON: Final[int] = 10
 
 
 class Penyewa:
@@ -12,7 +17,7 @@ class Penyewa:
         telepon: str,
         alamat: Alamat,
     ) -> None:
-        if not nik.isdigit() or len(nik) != 16:
+        if not nik.isdigit() or len(nik) != PANJANG_NIK:
             raise ValueError(
                 "NIK harus terdiri dari tepat 16 digit"
             )
@@ -48,7 +53,7 @@ class Penyewa:
         if nilai != "-":
             nomor = nilai.replace("-", "").replace(" ", "")
 
-            if not nomor.isdigit() or len(nomor) < 10:
+            if not nomor.isdigit() or len(nomor) < MINIMAL_DIGIT_TELEPON:
                 raise ValueError(
                     "Nomor telepon harus berupa angka minimal 10 digit"
                 )

@@ -3,9 +3,8 @@
 from datetime import date
 
 import pytest
-
-from src.model.petugas import Petugas
 from src.model.periode_tugas import PeriodeTugas
+from src.model.petugas import Petugas
 
 
 def test_petugas_berhasil_dibuat() -> None:
