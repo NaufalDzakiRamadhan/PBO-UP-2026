@@ -4,7 +4,6 @@
 import operator
 
 import pytest
-
 from src.alat_tani import AlatTani
 from src.model.alamat import Alamat
 from src.model.baris_sewa import BarisSewa
@@ -109,18 +108,17 @@ def test_sewa_daftar_baris_tidak_bisa_diubah_dari_luar(
     assert isinstance(daftar_baris, tuple)
 
     # Memastikan elemen tidak bisa ditambahkan.
-    with pytest.raises(AttributeError):
-        getattr(daftar_baris, "append")(BarisSewa(alat, 1))
+    assert not hasattr(daftar_baris, "append")
 
     # Memastikan elemen tidak bisa diganti.
     with pytest.raises(TypeError):
-        getattr(operator, "setitem")(
+        operator.setitem(
             daftar_baris, 0, BarisSewa(alat, 1)
         )
 
     # Memastikan elemen tidak bisa dihapus.
     with pytest.raises(TypeError):
-        getattr(operator, "delitem")(daftar_baris, 0)
+        operator.delitem(daftar_baris, 0)
 
     # Memastikan data transaksi tetap utuh.
     assert len(sewa.baris) == 1
