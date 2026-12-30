@@ -1,15 +1,16 @@
+"""Penerjemah perintah konsol aplikasi UD Barokah."""
 
 from src.model.daftar_harga import DaftarHarga
 
 
 class PerintahKonsol:
-    """Menerjemahkan perintah pengguna untuk aplikasi UD Barokah."""
+    """Menerjemahkan teks perintah untuk aplikasi UD Barokah."""
 
     def __init__(self, daftar: DaftarHarga) -> None:
         self._daftar = daftar
 
     def jalankan(self, perintah: str) -> str:
-        """Menjalankan perintah dan mengembalikan hasil dalam bentuk teks."""
+        """Menjalankan perintah dan mengembalikan hasil teks."""
         bagian = perintah.strip().lower().split()
 
         match bagian:
@@ -31,7 +32,7 @@ class PerintahKonsol:
         return hasil
 
     def _bantuan(self) -> str:
-        """Menampilkan daftar perintah yang tersedia."""
+        """Menampilkan daftar perintah."""
         return (
             "Daftar perintah:\n"
             "bantuan\n"
@@ -42,7 +43,7 @@ class PerintahKonsol:
         )
 
     def _tampilkan_daftar(self, hari: str) -> str:
-        """Menampilkan daftar harga seluruh alat."""
+        """Menampilkan harga seluruh alat."""
         if not hari.isdigit() or int(hari) <= 0:
             return "Jumlah hari harus berupa bilangan bulat positif."
 
@@ -54,13 +55,14 @@ class PerintahKonsol:
         return "DAFTAR HARGA SEWA\n" + "\n".join(baris)
 
     def _harga(self, kode: str, hari: str) -> str:
-        """Menampilkan harga alat berdasarkan kode."""
+        """Menampilkan harga berdasarkan kode alat."""
         if not hari.isdigit() or int(hari) <= 0:
             return "Jumlah hari harus berupa bilangan bulat positif."
 
         try:
             nama, biaya = self._daftar.biaya_berdasarkan_kode(
-                kode.upper(), int(hari)
+                kode.upper(),
+                int(hari),
             )
             return (
                 f"Nama alat: {nama}\n"
@@ -70,12 +72,13 @@ class PerintahKonsol:
             return f"Kode alat {kode.upper()} tidak ditemukan."
 
     def _termurah(self, hari: str) -> str:
-        """Menampilkan alat dengan biaya sewa paling murah."""
+        """Menampilkan alat dengan biaya sewa termurah."""
         if not hari.isdigit() or int(hari) <= 0:
             return "Jumlah hari harus berupa bilangan bulat positif."
 
         alat = self._daftar.termurah(int(hari))
         biaya = alat.biaya_sewa(int(hari))
+
         return (
             f"Alat termurah: {alat.nama}\n"
             f"Biaya sewa: Rp{biaya:,}".replace(",", ".")
@@ -83,21 +86,17 @@ class PerintahKonsol:
 
 
 def jalankan_menu(daftar: DaftarHarga) -> None:
-    """Menjalankan aplikasi melalui penerjemah perintah."""
+    """Memperagakan beberapa perintah tanpa input keyboard."""
     penerjemah = PerintahKonsol(daftar)
 
     print("=== SISTEM ADMINISTRASI UD BAROKAH ===")
-    print("Ketik 'bantuan' untuk melihat daftar perintah.")
 
-    while True:
-        try:
-            perintah = input("\nMasukkan perintah: ")
-        except EOFError:
-            print("\nInput tidak tersedia. Program dihentikan.")
-            break
-
-        hasil = penerjemah.jalankan(perintah)
-        print(hasil)
-
-        if perintah.strip().lower() == "keluar":
-            break
+    for perintah in (
+        "bantuan",
+        "daftar 2",
+        "harga PA-01 2",
+        "termurah 2",
+        "keluar",
+    ):
+        print(f"\n> {perintah}")
+        print(penerjemah.jalankan(perintah))
