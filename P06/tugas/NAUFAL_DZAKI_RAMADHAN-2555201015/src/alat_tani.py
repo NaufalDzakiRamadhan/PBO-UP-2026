@@ -1,4 +1,7 @@
+
 """Modul pengelolaan data alat tani."""
+
+from __future__ import annotations
 
 from typing import Final
 
@@ -34,6 +37,7 @@ class AlatTani:
         self._tarif_per_hari = tarif_per_hari
 
         AlatTani._jumlah_terdaftar += 1
+
     @property
     def kode(self) -> str:
         """Mengembalikan kode alat."""
@@ -48,6 +52,7 @@ class AlatTani:
     def tarif_harian(self) -> int:
         """Mengembalikan tarif sewa harian."""
         return self._tarif_per_hari
+
     @classmethod
     def dari_baris_csv(cls, baris: str) -> AlatTani:
         """Membuat objek dari satu baris data CSV sederhana."""

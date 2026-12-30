@@ -3,9 +3,9 @@
 
 from src.alat_tani import AlatTani
 from src.pengelola_alat import PengelolaAlat
-from src.traktor import Traktor
-from src.pompa_air import PompaAir
 from src.perontok import Perontok
+from src.pompa_air import PompaAir
+from src.traktor import Traktor
 
 
 def main() -> None:

@@ -2,11 +2,10 @@
 """Pengujian kelas turunan pada praktikum P06."""
 
 import pytest
-
 from src.alat_tani import AlatTani
-from src.traktor import Traktor
-from src.pompa_air import PompaAir
 from src.perontok import Perontok
+from src.pompa_air import PompaAir
+from src.traktor import Traktor
 
 
 def test_traktor_mewarisi_alat_tani() -> None:
