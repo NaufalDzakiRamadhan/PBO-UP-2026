@@ -1,4 +1,3 @@
-
 """Modul pengelolaan data alat tani."""
 
 from __future__ import annotations
@@ -112,3 +111,26 @@ class AlatTani:
             f"[{self._kode}] {self._nama} — "
             f"{self.format_rupiah(self._tarif_per_hari)}/hari"
         )
+
+    def __repr__(self) -> str:
+        """Menghasilkan representasi objek yang jelas."""
+        nama_kelas = type(self).__name__
+
+        return (
+            f"{nama_kelas}("
+            f"kode={self._kode!r}, "
+            f"nama={self._nama!r}, "
+            f"tarif_per_hari={self._tarif_per_hari!r}"
+            f")"
+        )
+
+    def __eq__(self, other: object) -> bool:
+        """Membandingkan alat berdasarkan kode uniknya."""
+        if not isinstance(other, AlatTani):
+            return NotImplemented
+
+        return self._kode == other._kode
+
+    def __hash__(self) -> int:
+        """Menghasilkan hash berdasarkan kode unik alat."""
+        return hash(self._kode)
